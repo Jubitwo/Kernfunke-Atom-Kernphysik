@@ -13,10 +13,11 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 | Datei | Zweck |
 |---|---|
 | [index.html](./index.html) | Interaktive Lernstrecke mit neun Stationen |
-| [labor.js](./labor.js) | Modelle, Visualisierungen, 45 Auswahlaufgaben und Abschlusstest |
+| [labor.js](./labor.js) | Modelle, Visualisierungen, 46 Auswahlaufgaben und Abschlusstest |
 | [labor.css](./labor.css) | Ergänzende Gestaltung und Druckansicht |
 | [lernpfad.js](./lernpfad.js) | Lernpfad, Fortschritt, „Ich kann …“-Selbstcheck, Begriffe A–Z, Bild-Zoom, Handy-Navigation |
 | [lernpfad.css](./lernpfad.css) | Gestaltung für Selbststudium und Handy |
+| [kernfunke-design.css](./kernfunke-design.css) | Design im Stil der Arbeitsmappe Radioaktivität: Navy, Warngelb, Strahlenzeichen, beschriftete Kästen |
 | [labor.test.cjs](./labor.test.cjs) | Tests der Physikmodelle, Aufgaben und Verdrahtung |
 | [docs/README.md](./docs/README.md) | Lehrplanbezug, Unterrichtsvorschlag, Sicherheit und Pflege |
 
@@ -35,7 +36,7 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 
 ## Lernstrecke
 
-1. **Atomdetektive:** Fünf Atommodelle von Demokrit über Thomson bis Bohr vergleichen; Rutherfords Streuversuch auswerten.
+1. **Atomdetektive:** Sechs Atommodelle von Demokrit über Thomson und Bohr bis zum Orbitalmodell vergleichen (mit Heatmap-Vergleich); Rutherfords Streuversuch auswerten.
 2. **Baumeister:** Bohr-Schalen statt einer einzigen Elektronenebene. Für neutrale Atome der ersten 20 Elemente: Besetzungsfolge 2 | 8 | 8 | 2, mit C-, Na- und Ca-Beispielen. Isotope und Ionen bilden; jede gewählte Teilchenzahl wird tatsächlich gezeichnet.
 3. **Strahlungsfinder:** Beschriftete, unterschiedlich gestaltete Schichten Papier → zusätzlich Aluminium → zusätzlich Blei. Gamma-Abschwächung durch wenige weiterlaufende Beispielspuren verstehen. Ionisation, Zellschäden, Kontamination, Anwendungen und Schutz; Abstand/Zeit anhand von 100 Modelltreffern vergleichen.
 4. **Messlabor:** 1 Messschritt = 1 Sekunde. Halbwertszeit in Sekunden, Zeitmarke zum Ablesen, 200 Kernpunkte, Zufallskurve, Erwartungswert und Datentabelle. Nullrate, Zählrohr und Unterschied Bq/Sv.
@@ -45,7 +46,7 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 8. **Geschichte:** Becquerel, Marie und Pierre Curie, Hahn, Straßmann, Meitner und Frisch historisch einordnen; Reaktorunfälle Tschernobyl 1986 und Fukushima 2011 mit Vergleichstabelle, mit erweiterten Fragen.
 9. **Lernzettel & Abschlusstest:** Merkwissen, Selbstcheck, 18 offene Grundaufgaben und ein freiwilliger Zusatz. Lernzettel, Test ohne Lösungen und Vergleichslösungen sind einzeln druckbar.
 
-45 Auswahlaufgaben, eine Zahlenaufgabe und eine Einstellaufgabe bieten automatische Rückmeldung (47 Lernchecks). Der Abschlusstest umfasst 18 Grundaufgaben und einen freiwilligen Zusatz. Schriftliche Forscheraufträge, ein sicheres Münzexperiment und freie Bewertungsaufgaben ergänzen die Lernstrecke. Der separate Abschlusstest wird anhand von Vergleichskriterien selbst geprüft, nicht automatisch benotet.
+46 Auswahlaufgaben, eine Zahlenaufgabe und eine Einstellaufgabe bieten automatische Rückmeldung (48 Lernchecks). Der Abschlusstest umfasst 18 Grundaufgaben und einen freiwilligen Zusatz. Schriftliche Forscheraufträge, ein sicheres Münzexperiment und freie Bewertungsaufgaben ergänzen die Lernstrecke. Der separate Abschlusstest wird anhand von Vergleichskriterien selbst geprüft, nicht automatisch benotet.
 
 ## Lokal starten
 

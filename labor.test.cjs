@@ -201,8 +201,8 @@ test('Jeder Schritt der Uran-Radium-Reihe erfüllt die Alpha- oder Beta-Bilanz',
   assert.deepEqual(uraniumSeries.at(-1), { symbol: 'Pb', mass: 206, charge: 82, decay: null });
 });
 
-test('Alle 45 Auswahlaufgaben haben genau eine richtige Option und eine fachliche Erklärung', () => {
-  assert.equal(questions.length, 45);
+test('Alle 46 Auswahlaufgaben haben genau eine richtige Option und eine fachliche Erklärung', () => {
+  assert.equal(questions.length, 46);
   assert.equal(new Set(questions.map(q => q.id)).size, questions.length);
   for (const question of questions) {
     assert.ok(question.prompt.trim());

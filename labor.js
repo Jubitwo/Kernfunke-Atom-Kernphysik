@@ -116,6 +116,9 @@
     { id: 'model-limit', group: 'models', prompt: 'Welche Aussage über Atommodelle stimmt?',
       options: ['Ein Modell ist ein Foto des Atoms.', 'Ein Modell hat Grenzen und muss zu Beobachtungen passen.', 'Ein neues Modell macht alle früheren Experimente falsch.'], answer: 1,
       explanation: 'Ein Modell vereinfacht. Das Schalenbild hilft bei Energieniveaus, zeigt aber keine realen kleinen Planetenbahnen.' },
+    { id: 'orbital', group: 'models', prompt: 'Was zeigt ein Orbital im Orbitalmodell?',
+      options: ['Die feste Kreisbahn, auf der das Elektron um den Kern fliegt.', 'Den Raum, in dem man das Elektron mit hoher Wahrscheinlichkeit (etwa 90 %) antrifft.', 'Den Weg, den das Elektron während einer Sekunde zurücklegt.'], answer: 1,
+      explanation: 'Ein Orbital ist ein Wahrscheinlichkeitsbild wie eine Heatmap. Anders als ein Fußballspieler hat das Elektron aber keinen Laufweg, den man aufzeichnen könnte.' },
     { id: 'isotope', group: 'atoms', prompt: 'C-12 und C-14: Was ist gleich?',
       options: ['Die Neutronenzahl.', 'Die Massenzahl.', 'Die Protonenzahl.'], answer: 2,
       explanation: 'Beide sind Kohlenstoff mit Z = 6. C-12 hat 6, C-14 hat 8 Neutronen.' },
@@ -304,8 +307,119 @@
     dalton: { title: 'Dalton · um 1803', text: 'Dalton beschrieb Elemente durch gleichartige Atome und Reaktionen als Umordnung dieser Atome. Das Kugelmodell erklärt einfache Mengenverhältnisse. Die Annahme gleicher Atommassen eines Elements gilt wegen der Isotope nicht allgemein.', caption: 'Kugelmodell: Unterschiedliche Farben stehen für unterschiedliche Elemente.' },
     thomson: { title: 'Thomson · 1904', text: 'Nach der Entdeckung des Elektrons 1897 schlug Thomson ein Modell mit negativen Elektronen in einer verteilten positiven Grundmasse vor. Die seltenen großen Ablenkungen im Streuversuch ließen sich damit nicht erklären.', caption: 'Positive Grundmasse mit eingebetteten Elektronen – noch kein Atomkern.' },
     rutherford: { title: 'Rutherford · 1911', text: 'Aus den Streuversuchen folgte ein winziger positiver Kern mit fast der gesamten Masse, umgeben von der Elektronenhülle. Das Modell allein erklärt noch keine stabilen Energieniveaus.', caption: 'Kern-Hülle-Modell; der Kern ist zur Sichtbarkeit stark vergrößert.' },
-    bohr: { title: 'Bohr · 1913', text: 'Bohr ergänzte bestimmte erlaubte Energien. Bei Energieübergängen kann Licht aufgenommen oder abgegeben werden. Heute werden Elektronen mit Aufenthaltswahrscheinlichkeiten beschrieben, nicht als Kugeln auf festen Kreisbahnen.', caption: 'Schalen als vereinfachte Energieniveaus, nicht als reale Flugbahnen.' }
+    bohr: { title: 'Bohr · 1913', text: 'Bohr ergänzte bestimmte erlaubte Energien. Bei Energieübergängen kann Licht aufgenommen oder abgegeben werden. Heute werden Elektronen mit Aufenthaltswahrscheinlichkeiten beschrieben, nicht als Kugeln auf festen Kreisbahnen.', caption: 'Schalen als vereinfachte Energieniveaus, nicht als reale Flugbahnen.' },
+    orbital: { title: 'Orbitalmodell · Schrödinger 1926', text: 'Im Orbitalmodell hat das Elektron keine Bahn mehr. Ein Orbital beschreibt, wie wahrscheinlich man das Elektron bei einer Messung an einem bestimmten Ort antrifft. Gezeichnet wird meist der Raum, in dem es mit etwa 90 % Wahrscheinlichkeit zu finden ist. Ein Orbital fasst höchstens zwei Elektronen. Die Bohr-Schalen entsprechen Gruppen von Orbitalen: K = 1s, L = 2s und 2p.', caption: 'Links: Heatmap eines Fußballspielers (Aufzeichnung eines Spiels). Rechts: Orbital als Punktwolke im Schnitt durch das Atom – jeder Punkt steht für eine gedachte Ortsmessung an einem gleich vorbereiteten Atom.' }
   };
+
+  // ---------- Orbitalmodell: Heatmap-Vergleich (deterministischer Zufall, damit Bilder reproduzierbar sind) ----------
+  function seededRandom(seed) {
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // Ortsmessungen in einer Schnittebene durch das Atom, Längen in Bohr-Radien a0.
+  // 1s: Dichte ∝ e^(−2r)  →  Abstand in der Ebene ist Gamma(2; 1/2)-verteilt.
+  // 2p (z-Achse nach oben): Dichte ∝ z² · e^(−r), mit Knotenebene z = 0 (Verwerfungsverfahren).
+  function orbitalSamples(type, count, seed = 7) {
+    const random = seededRandom(seed);
+    const points = [];
+    if (type === '1s') {
+      while (points.length < count) {
+        const r = -(Math.log(1 - random()) + Math.log(1 - random())) / 2;
+        const angle = 2 * Math.PI * random();
+        points.push([r * Math.cos(angle), r * Math.sin(angle)]);
+      }
+    } else {
+      const maximum = 4 * Math.exp(-2);
+      while (points.length < count) {
+        const x = (random() * 2 - 1) * 11;
+        const z = (random() * 2 - 1) * 11;
+        const density = z * z * Math.exp(-Math.hypot(x, z));
+        if (random() * maximum < density) points.push([x, z]);
+      }
+    }
+    return points;
+  }
+  function radiusContaining(points, share) {
+    const radii = points.map(([x, y]) => Math.hypot(x, y)).sort((a, b) => a - b);
+    return radii[Math.min(radii.length - 1, Math.floor(share * radii.length))];
+  }
+  function heatColor(value) {
+    const stops = [[255, 236, 160], [255, 170, 60], [230, 80, 30], [170, 20, 30]];
+    const position = Math.min(0.999, value) * (stops.length - 1);
+    const i = Math.floor(position);
+    const f = position - i;
+    const [a, b] = [stops[i], stops[i + 1]];
+    return `rgb(${a.map((c, k) => Math.round(c + (b[k] - c) * f)).join(',')})`;
+  }
+  function playerHeatmap(x0, y0, width, height) {
+    const random = seededRandom(11);
+    const centres = [[0.32, 0.14, 0.09, 0.07], [0.55, 0.13, 0.1, 0.06], [0.76, 0.17, 0.08, 0.08], [0.5, 0.32, 0.12, 0.1], [0.84, 0.32, 0.05, 0.08]];
+    const columns = 21;
+    const rows = 14;
+    const grid = Array.from({ length: rows }, () => Array(columns).fill(0));
+    for (let i = 0; i < 3000; i++) {
+      const [cx, cy, sx, sy] = centres[Math.floor(random() * centres.length)];
+      const gauss = () => Math.sqrt(-2 * Math.log(1 - random())) * Math.cos(2 * Math.PI * random());
+      const u = cx + sx * gauss();
+      const v = cy + sy * gauss();
+      if (u < 0 || u >= 1 || v < 0 || v >= 1) continue;
+      grid[Math.floor(v * rows)][Math.floor(u * columns)]++;
+    }
+    const peak = Math.max(...grid.flat());
+    const cw = width / columns;
+    const ch = height / rows;
+    let cells = '';
+    grid.forEach((row, r) => row.forEach((value, c) => {
+      if (value < peak * 0.04) return;
+      cells += `<rect data-heat-cell="true" x="${(x0 + c * cw).toFixed(1)}" y="${(y0 + r * ch).toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${heatColor(value / peak)}" opacity="${(0.55 + 0.4 * value / peak).toFixed(2)}"/>`;
+    }));
+    const line = 'fill="none" stroke="#ffffffcc" stroke-width="2"';
+    const pitch = `<rect x="${x0}" y="${y0}" width="${width}" height="${height}" rx="6" fill="#3f8f4f"/>`
+      + `<g ${line}><rect x="${x0 + 6}" y="${y0 + 6}" width="${width - 12}" height="${height - 12}"/><line x1="${x0 + width / 2}" y1="${y0 + 6}" x2="${x0 + width / 2}" y2="${y0 + height - 6}"/>`
+      + `<circle cx="${x0 + width / 2}" cy="${y0 + height / 2}" r="${height * 0.16}"/><rect x="${x0 + 6}" y="${y0 + height * 0.25}" width="${width * 0.14}" height="${height * 0.5}"/>`
+      + `<rect x="${x0 + width - 6 - width * 0.14}" y="${y0 + height * 0.25}" width="${width * 0.14}" height="${height * 0.5}"/></g>`;
+    return pitch + `<g>${cells}</g>`
+      + `<text x="${x0 + width - 10}" y="${y0 + height / 2 + 4}" font-size="11" text-anchor="end" fill="#fff">Spielrichtung →</text>`;
+  }
+  function orbitalDrawing(type = '1s', count = 600) {
+    const points = orbitalSamples(type, count);
+    const cx = 590;
+    const cy = 205;
+    const scale = type === '1s' ? 30 : 13;
+    let dots = '';
+    points.forEach(([x, y]) => {
+      const px = cx + x * scale;
+      const py = cy - y * scale;
+      if (Math.abs(px - cx) > 175 || Math.abs(py - cy) > 160) return;
+      dots += `<circle data-messung="true" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="2" fill="#1d5bd8" fill-opacity="0.55"/>`;
+    });
+    let extra = '';
+    if (type === '1s') {
+      const r90 = radiusContaining(points, 0.9) * scale;
+      extra = `<circle data-grenze="90" cx="${cx}" cy="${cy}" r="${r90.toFixed(1)}" fill="none" stroke="#e06d06" stroke-width="2.5" stroke-dasharray="7 5"/>`
+        + `<text x="${cx}" y="${(cy - r90 - 8).toFixed(1)}" font-size="13" text-anchor="middle" fill="#a64a00">innen: 90 % der Messpunkte</text>`;
+    } else {
+      extra = `<line data-knotenebene="true" x1="${cx - 170}" y1="${cy}" x2="${cx + 170}" y2="${cy}" stroke="#c4322b" stroke-width="2" stroke-dasharray="6 5"/>`
+        + `<text x="${cx - 168}" y="${cy - 8}" font-size="12" text-anchor="start" fill="#c4322b">Knotenebene: hier nie</text>`;
+    }
+    const content = `<text x="190" y="30" font-size="16" text-anchor="middle" font-weight="700">Fußball: Heatmap eines Flügelspielers</text>`
+      + playerHeatmap(40, 60, 300, 200)
+      + `<text x="190" y="290" font-size="13" text-anchor="middle">rot = oft dort · gelb = selten · grün = nie gesehen</text>`
+      + `<text x="190" y="312" font-size="13" text-anchor="middle">Aufzeichnung eines echten Laufwegs</text>`
+      + `<text x="${cx}" y="30" font-size="16" text-anchor="middle" font-weight="700">Atom: ${type}-Orbital als Punktwolke</text>`
+      + `<rect x="${cx - 180}" y="40" width="360" height="330" rx="10" fill="#f8fbff" stroke="#c9d5e2"/>`
+      + dots + extra
+      + `<circle cx="${cx}" cy="${cy}" r="5" fill="#c1addf" stroke="#624b9b"/>`
+      + `<text x="${cx + 9}" y="${cy + 18}" font-size="11">Kern</text>`
+      + `<text x="${cx}" y="392" font-size="13" text-anchor="middle">${count} gedachte Ortsmessungen · Schnitt durch das Atom</text>`;
+    return svg(content, `Vergleich: Heatmap eines Fußballspielers und ${type}-Orbital als Punktwolke aus ${count} Ortsmessungen.`, 800, 405);
+  }
 
   function svg(content, label, width = 600, height = 280) {
     return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${label}">${content}</svg>`;
@@ -936,8 +1050,17 @@
         drawing += text(300, 145, 'positive Grundmasse');
       }
       if (key === 'bohr') {
+        $('#orbital-vergleich').hidden = true;
+        $('#model-picture').dataset.zoom = '';
         $('#model-picture').innerHTML = atomDrawing(atomInfo(11, 12, 11));
         $('#model-caption').textContent = 'Beispiel Natrium-23 im Bohr-Schalenbild: K = 2, L = 8, M = 1. Die Kreise bedeuten Energieniveaus, keine wirklichen Planetenbahnen.';
+        return;
+      }
+      const vergleich = $('#orbital-vergleich');
+      if (vergleich) vergleich.hidden = key !== 'orbital';
+      $('#model-picture').dataset.zoom = key === 'demokrit' || key === 'dalton' ? 'aus' : '';
+      if (key === 'orbital') {
+        renderOrbital();
         return;
       }
       if (key === 'rutherford') {
@@ -948,6 +1071,26 @@
       }
       $('#model-picture').innerHTML = svg(drawing, model.caption);
     }
+    const orbitalState = { type: '1s', count: 200 };
+    function renderOrbital() {
+      $('#model-picture').innerHTML = orbitalDrawing(orbitalState.type, orbitalState.count);
+      document.querySelectorAll('[data-orbital-type]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.orbitalType === orbitalState.type)));
+      $('#orbital-count').textContent = `${orbitalState.count} Ortsmessungen`;
+      $('#orbital-result').textContent = orbitalState.count < 600
+        ? 'Noch wenige Punkte: Man ahnt erst, wo das Elektron häufig angetroffen wird. Sammle weitere Messungen.'
+        : orbitalState.type === '1s'
+          ? 'Die Wolke ist kugelförmig und nahe am Kern am dichtesten. Einen scharfen Rand gibt es nicht – deshalb zeichnet man die 90-%-Grenze.'
+          : 'Das 2p-Orbital hat die Form einer Hantel mit zwei Hälften. Auf der Knotenebene durch den Kern trifft man das Elektron nie an.';
+    }
+    document.querySelectorAll('[data-orbital-type]').forEach(button => button.addEventListener('click', () => {
+      orbitalState.type = button.dataset.orbitalType;
+      orbitalState.count = 200;
+      renderOrbital();
+    }));
+    $('#orbital-more').addEventListener('click', () => {
+      orbitalState.count = Math.min(2000, orbitalState.count + 400);
+      renderOrbital();
+    });
     document.querySelectorAll('[data-model]').forEach(button => button.addEventListener('click', () => showModel(button.dataset.model)));
     showModel('demokrit');
     $('#scatter').addEventListener('click', () => {
@@ -1287,7 +1430,7 @@
       atomInfo, atomDrawing, shellDistribution, simulateDecay, expectedRemaining, relativeExposure,
       chainGenerations, uraniumSeries, fissionReaction, fissionDrawing, shieldDrawing,
       fissionDecayChains, idealChain, chainTreeDrawing, bombDrawing, bombSteps,
-      reactorState, reactorDrawing, reactorSummary, questions, finalTasks, gradeQuestion, models, questionStations
+      reactorState, reactorDrawing, reactorSummary, questions, finalTasks, gradeQuestion, models, questionStations, orbitalSamples, orbitalDrawing
     };
   }
   if (typeof document !== 'undefined') initLab();

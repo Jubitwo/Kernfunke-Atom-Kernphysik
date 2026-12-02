@@ -59,7 +59,7 @@ Für eine 90-minütige Wiederholung nur ausgewählte Experimente und Aufgaben ei
 - Generationen heißen **g**, das Teilchensymbol **n** bedeutet Neutron. Wachstumsfall: Faktor 2, N(g) = 8 · 2^g. Alle drei Diagrammfälle haben dieselbe Skala. Bei Faktor 0,5 sind Bruchteile statistische Mittelwerte, nicht halbe reale Spaltungen.
 - Die natürliche U-238-Reihe endet im Hauptpfad bei stabilem Pb-206 (8 α, 6 β⁻). Sie ist keine Spaltungskettenreaktion. Die aufklappbare Tabelle zeigt den Hauptpfad einschließlich Pa-234m, ohne seltene Nebenäste und begleitende Gammaübergänge.
 - Der Stabregler verändert die eingezeichnete Einfahrtiefe, nicht eine erfundene Prozentleistung. Sicherheit oder konkrete Kraftwerksleistung lassen sich aus der Stellung allein nicht ableiten.
-- 45 Auswahlaufgaben, eine Zahlenaufgabe und die Magnesium-Einstellung zählen zu den 47 Lernchecks. Eine geänderte Antwort muss erneut geprüft werden. Das Anzeigen der Magnesium-Musterlösung gibt allein keinen Punkt.
+- 46 Auswahlaufgaben, eine Zahlenaufgabe und die Magnesium-Einstellung zählen zu den 48 Lernchecks. Eine geänderte Antwort muss erneut geprüft werden. Das Anzeigen der Magnesium-Musterlösung gibt allein keinen Punkt.
 - Fortschritt, Antworten, abgehakte Lernziele und Freitext werden nur lokal im Browser des Geräts gespeichert (localStorage) und nie übertragen. Es gibt keine personenbezogene Auswertung. Auf geteilten Geräten „Fortschritt auf diesem Gerät löschen“ nutzen.
 - Jede Station hat Lernziele, „Das nimmst du mit“, eine „Ich kann …“-Liste und Blätterlinks; Begriffe A–Z ergänzen das Selbststudium.
 - Freitext wird **nicht automatisch inhaltlich bewertet**. Der Kriterienvergleich zeigt Muster und verlangt eine eigene Reflexion.
@@ -123,7 +123,7 @@ Die Tests prüfen Modelle und Antwortschlüssel, ersetzen aber keine Erprobung m
 
 ### Automatisierte Modellprüfung
 
-Die 17 Node-Tests prüfen unter anderem Schalenbesetzung und tatsächliche Elektronen pro Schale, kumulative Abschirmschichten und verbleibende Gamma-Spuren, Massenzahlen/Ladungen und gezählte Kernteilchen des Spaltungskanals, jeden Schritt der 14-stufigen Uran-Radium-Reihe, exponentielle Verdopplung, die Spaltprodukt-Zerfallsreihen (A konstant, Z + 1, stabile Endkerne), den Kettenbaum 3^g, die Bombenschemata sowie alle 45 Antwortschlüssel. Hinzu kommen statistische Halbwertszeit-Prüfungen mit 100 000 Anfangskernen.
+Die 17 Node-Tests prüfen unter anderem Schalenbesetzung und tatsächliche Elektronen pro Schale, kumulative Abschirmschichten und verbleibende Gamma-Spuren, Massenzahlen/Ladungen und gezählte Kernteilchen des Spaltungskanals, jeden Schritt der 14-stufigen Uran-Radium-Reihe, exponentielle Verdopplung, die Spaltprodukt-Zerfallsreihen (A konstant, Z + 1, stabile Endkerne), den Kettenbaum 3^g, die Bombenschemata sowie alle 46 Antwortschlüssel. Hinzu kommen statistische Halbwertszeit-Prüfungen mit 100 000 Anfangskernen.
 
 Bei Änderungen außerdem im Browser Zeitregler ohne neue Zufallsreihe, alle neun Stationen, Tastaturnavigation, Mobilansicht und die drei getrennten Druckausgaben prüfen. Ein Testdruck auf realem Papier und eine Erprobung mit einer echten Lerngruppe stehen weiterhin aus.
 
