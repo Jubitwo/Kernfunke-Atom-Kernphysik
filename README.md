@@ -17,6 +17,8 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 | [labor.css](./labor.css) | Ergänzende Gestaltung und Druckansicht |
 | [lernpfad.js](./lernpfad.js) | Lernpfad, Fortschritt, „Ich kann …“-Selbstcheck, Begriffe A–Z, Bild-Zoom, Handy-Navigation |
 | [lernpfad.css](./lernpfad.css) | Gestaltung für Selbststudium und Handy |
+| [arbeitsmappe.js](./arbeitsmappe.js) | Arbeitsblätter je Station, Lösungssperre (10 Minuten Lernzeit), Entschlüsseln der Lösungen |
+| [arbeitsmappe/](./arbeitsmappe/) | Arbeitsmappe Radioaktivität Kl. 10: 13 einzelne Arbeitsblätter, komplette Mappe, Lösungen nur verschlüsselt (`loesungen.kfx`) |
 | [kernfunke-design.css](./kernfunke-design.css) | Design im Stil der Arbeitsmappe Radioaktivität: Navy, Warngelb, Strahlenzeichen, beschriftete Kästen |
 | [labor.test.cjs](./labor.test.cjs) | Tests der Physikmodelle, Aufgaben und Verdrahtung |
 | [docs/README.md](./docs/README.md) | Lehrplanbezug, Unterrichtsvorschlag, Sicherheit und Pflege |
@@ -27,6 +29,13 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 - **Jede Station** beginnt mit „Station x von 9“, Richtzeit und **Lernzielen** und endet mit **„Das nimmst du mit“** (Merkkasten), einer **„Ich kann …“-Abhakliste** (aus den Lernzielen), dem Stand der Selbstchecks mit Sprung zum ersten offenen Check und Links zur vorherigen/nächsten Station.
 - **Bausteine sind beschriftet:** *Ausprobieren* (Modellversuch), *Ins Heft* (schriftlicher Auftrag), *Selbstcheck – teste dich* (Auswahlaufgaben mit grün/rot markierter Antwort).
 - **Begriffe A–Z:** über 30 Fachbegriffe mit Suchfeld und Link zur passenden Station.
+
+## Arbeitsmappe und Lösungssperre
+
+- Die 13 Arbeitsblätter der Arbeitsmappe Radioaktivität hängen als einzelne PDFs an den passenden Stationen (S2: AB 4 · S3: AB 3, 6, 11 · S4: AB 1, 2, 5, 7 · S5: AB 8 · S6: AB 9 · S7: AB 10 · S9: AB 12, 13); auf der Startseite gibt es die komplette Mappe.
+- Die Lösungs-Knöpfe sind zunächst transparent und gesperrt (Countdown). Erst nach **10 Minuten Lernzeit** auf der Seite werden sie anklickbar. Gezählt wird nur, solange die Seite sichtbar ist; die Zeit wird pro Gerät/Browser gespeichert. Ändern: `FREIGABE_MINUTEN` in `arbeitsmappe.js`.
+- Die Lösungs-PDF liegt nur AES-verschlüsselt im Repository und wird erst nach der Freigabe im Browser entschlüsselt (funktioniert über https, also auf GitHub Pages; nicht beim Öffnen als lokale Datei). Das ist eine Hürde gegen schnelles Nachschauen, aber **kein echter Schutz**: Wer den Quelltext liest, findet den Schlüssel.
+- Neue Lösungen verschlüsseln: neue Lösungs-PDF mit AES-256-GCM verschlüsseln (12 Byte IV vorangestellt) und den Schlüssel in `arbeitsmappe.js` ersetzen.
 
 ## Handy
 
