@@ -288,6 +288,9 @@
       solution: 'Spaltung teilt einen schweren Kern, Fusion verschmilzt leichte Kerne. Fusion braucht viele Millionen Grad und hohen Druck; diese Bedingungen liefert die Spaltungsexplosion der ersten Stufe. A: 2 + 3 = 4 + 1; Z: 1 + 1 = 2 + 0.' }
   ];
 
+  // Zuordnung der Auswahlaufgaben zu den Stationen (für Lernpfad und Fortschritt)
+  const questionStations = { models: 1, atoms: 2, radiation: 3, decay: 4, fission: 5, energy: 6, weapons: 7, history: 8 };
+
   function gradeQuestion(id, answer) {
     const question = questions.find(item => item.id === id);
     if (!question || !Number.isInteger(answer) || answer < 0 || answer >= question.options.length) {
@@ -775,11 +778,37 @@
     const $ = selector => document.querySelector(selector);
     const solved = new Set();
     const taskCount = questions.length + 2;
+    // Fortschritt bleibt nur auf diesem Gerät (localStorage), nichts wird übertragen.
+    const storeKey = 'kernfunke-lernchecks-v1';
+    const stored = (() => {
+      try { return JSON.parse(localStorage.getItem(storeKey)) || {}; } catch (error) { return {}; }
+    })();
+    stored.answers = stored.answers || {};
+    function save() {
+      try { localStorage.setItem(storeKey, JSON.stringify({ answers: stored.answers, solved: [...solved] })); } catch (error) { /* privater Modus: ohne Speichern weiterarbeiten */ }
+    }
+    const tasksByStation = {};
+    questions.forEach(question => {
+      const station = `station${questionStations[question.group]}`;
+      (tasksByStation[station] = tasksByStation[station] || []).push(question.id);
+    });
+    tasksByStation.station2.push('magnesium-task');
+    tasksByStation.station4.push('half-number');
+    let restoring = false;
     function markSolved(id, correct) {
       if (correct) solved.add(id);
       else solved.delete(id);
-      $('#learning-progress').textContent = `Lerncheck: ${solved.size} von ${taskCount} Aufgaben richtig gelöst. Freie Antworten: Selbstvergleich. Fortschritt gilt bis zum Neuladen.`;
+      $('#learning-progress').textContent = `Lerncheck: ${solved.size} von ${taskCount} Aufgaben richtig gelöst. Freie Antworten: Selbstvergleich. Dein Stand wird nur auf diesem Gerät gespeichert.`;
+      if (!restoring) save();
+      document.dispatchEvent(new CustomEvent('kernfunke:fortschritt', { detail: { id, correct } }));
     }
+    window.Kernfunke = {
+      tasksByStation,
+      taskCount,
+      isSolved: id => solved.has(id),
+      solvedCount: () => solved.size,
+      storeKey
+    };
     function feedback(selector, message, correct) {
       const element = $(selector);
       element.textContent = message;
@@ -857,11 +886,18 @@
             return;
           }
           const correct = gradeQuestion(question.id, Number(selected.value));
+          stored.answers[question.id] = Number(selected.value);
           markSolved(question.id, correct);
+          form.querySelectorAll('label').forEach(label => label.classList.remove('gewaehlt-richtig', 'gewaehlt-falsch'));
+          selected.closest('label').classList.add(correct ? 'gewaehlt-richtig' : 'gewaehlt-falsch');
+          form.classList.toggle('geloest', correct);
           output.className = `feedback ${correct ? 'ok' : 'bad'}`;
           output.textContent = `${correct ? 'Richtig.' : 'Noch nicht.'} ${question.explanation}`;
         });
         form.addEventListener('change', () => {
+          delete stored.answers[question.id];
+          form.querySelectorAll('label').forEach(label => label.classList.remove('gewaehlt-richtig', 'gewaehlt-falsch'));
+          form.classList.remove('geloest');
           markSolved(question.id, false);
           output.textContent = 'Antwort geändert. Bitte erneut prüfen.';
           output.className = 'feedback';
@@ -869,6 +905,17 @@
         host.append(form);
       });
     });
+
+    // Gespeicherte Antworten wiederherstellen (nur auf diesem Gerät)
+    restoring = true;
+    Object.entries(stored.answers).forEach(([id, index]) => {
+      const form = document.querySelector(`form[data-question="${id}"]`);
+      const radio = form && form.querySelector(`input[value="${Number(index)}"]`);
+      if (!radio) return;
+      radio.checked = true;
+      form.dispatchEvent(new Event('submit', { cancelable: true }));
+    });
+    restoring = false;
 
     function showModel(key) {
       const model = models[key];
@@ -1046,6 +1093,17 @@
       markSolved('half-number', false);
       feedback('#half-feedback', '');
     });
+    if ((stored.solved || []).includes('half-number')) {
+      $('#half-answer').value = '100';
+      restoring = true;
+      $('#half-check').click();
+      restoring = false;
+    }
+    if ((stored.solved || []).includes('magnesium-task')) {
+      solved.add('magnesium-task');
+      markSolved('magnesium-task', true);
+      feedback('#builder-feedback', 'Bereits gelöst: Mg²⁺ hat 12 Protonen und 10 Elektronen. Du kannst die Einstellung gern noch einmal prüfen.', true);
+    }
 
     function makeTable(selector, headers, rows) {
       const table = document.createElement('table');
@@ -1207,7 +1265,7 @@
     document.querySelectorAll('.figure').forEach(figure => {
       figure.tabIndex = 0;
       figure.setAttribute('role', 'group');
-      figure.setAttribute('aria-label', 'Schaubild, auf kleinen Bildschirmen horizontal verschiebbar');
+      figure.setAttribute('aria-label', 'Schaubild; mit der Schaltfläche darunter vergrößerbar');
     });
     let solutionsWereOpen = false;
     function printDocument(mode) {
@@ -1229,7 +1287,7 @@
       atomInfo, atomDrawing, shellDistribution, simulateDecay, expectedRemaining, relativeExposure,
       chainGenerations, uraniumSeries, fissionReaction, fissionDrawing, shieldDrawing,
       fissionDecayChains, idealChain, chainTreeDrawing, bombDrawing, bombSteps,
-      reactorState, reactorDrawing, reactorSummary, questions, finalTasks, gradeQuestion, models
+      reactorState, reactorDrawing, reactorSummary, questions, finalTasks, gradeQuestion, models, questionStations
     };
   }
   if (typeof document !== 'undefined') initLab();

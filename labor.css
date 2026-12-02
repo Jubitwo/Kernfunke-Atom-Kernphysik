@@ -56,7 +56,6 @@ details { margin: .8rem 0; }
 .tabs button { overflow-wrap: anywhere; }
 .controls label { min-width: 0; flex: 1 1 150px; }
 .timeline { grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
-.tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .reading-guide { border-left: 4px solid var(--blue); padding: 1rem 1rem 1rem 2.2rem; background: var(--blue-soft); }
 .equation { font-weight: 700; font-size: clamp(1rem, 2.5vw, 1.3rem); padding: .8rem; background: var(--violet-soft); border-radius: 8px; }
 tr[aria-current="true"] { background: var(--violet-soft); font-weight: 700; }
@@ -69,11 +68,7 @@ tr[aria-current="true"] { background: var(--violet-soft); font-weight: 700; }
 .final-task, .final-solution { border-top: 1px solid var(--line); margin-top: 1rem; padding-top: .5rem; }
 .written-answer { display: none; }
 @media (max-width: 520px) {
-  .tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .study-grid { grid-template-columns: minmax(0, 1fr); }
-  .figure svg { min-width: 540px; }
-  .figure::after { content: "Bild horizontal verschiebbar ↔"; display: block; color: var(--muted); font-size: .85rem; padding: .3rem; }
-  .figure:empty::after { content: none; }
 }
 .stepper { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .8rem 0 .3rem; }
 .step-list, .segmented { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1 1 18rem; }
@@ -90,13 +85,12 @@ caption { text-align: left; font-weight: 700; padding: .4rem 0; }
   .hero { background: white; color: black; padding: 1rem; }
   .hero .tag { border-color: #555; }
   .wrap { width: 100%; margin: 0; }
-  .tabs, .toc, .skip, button, #learning-progress, footer, .no-print, .print-actions { display: none !important; }
+  .tabs, .toc, .skip, button, .fortschritt, .mobil-leiste, dialog, footer, .no-print, .print-actions { display: none !important; }
   .panel[hidden] { display: block !important; }
   .station { box-shadow: none; break-before: page; }
   .card, .experiment, fieldset { break-inside: avoid; }
   .grid, .reactor { display: block; }
   .figure svg { min-width: 0; max-width: 500px; }
-  .figure::after { display: none; }
   textarea { min-height: 5rem; }
   #test-solutions { display: none; }
   .print-document { border: none; margin: 0; padding: 0; }

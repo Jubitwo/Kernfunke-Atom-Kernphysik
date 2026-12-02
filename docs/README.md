@@ -60,7 +60,8 @@ Für eine 90-minütige Wiederholung nur ausgewählte Experimente und Aufgaben ei
 - Die natürliche U-238-Reihe endet im Hauptpfad bei stabilem Pb-206 (8 α, 6 β⁻). Sie ist keine Spaltungskettenreaktion. Die aufklappbare Tabelle zeigt den Hauptpfad einschließlich Pa-234m, ohne seltene Nebenäste und begleitende Gammaübergänge.
 - Der Stabregler verändert die eingezeichnete Einfahrtiefe, nicht eine erfundene Prozentleistung. Sicherheit oder konkrete Kraftwerksleistung lassen sich aus der Stellung allein nicht ableiten.
 - 45 Auswahlaufgaben, eine Zahlenaufgabe und die Magnesium-Einstellung zählen zu den 47 Lernchecks. Eine geänderte Antwort muss erneut geprüft werden. Das Anzeigen der Magnesium-Musterlösung gibt allein keinen Punkt.
-- Fortschritt, Antworten und Freitext existieren nur bis zum Neuladen. Es gibt keine personenbezogene Auswertung oder Übertragung.
+- Fortschritt, Antworten, abgehakte Lernziele und Freitext werden nur lokal im Browser des Geräts gespeichert (localStorage) und nie übertragen. Es gibt keine personenbezogene Auswertung. Auf geteilten Geräten „Fortschritt auf diesem Gerät löschen“ nutzen.
+- Jede Station hat Lernziele, „Das nimmst du mit“, eine „Ich kann …“-Liste und Blätterlinks; Begriffe A–Z ergänzen das Selbststudium.
 - Freitext wird **nicht automatisch inhaltlich bewertet**. Der Kriterienvergleich zeigt Muster und verlangt eine eigene Reflexion.
 - Der Abschlusstest hat 18 offene Grundaufgaben und einen freiwilligen Zusatz zu Fusion. Richtzeit 45–60 Minuten; Antworten werden nicht automatisch benotet. Die Lösungskriterien verweisen auf passende Stationen zur Nacharbeit.
 - Station 9 druckt Lernzettel, Test ohne Lösungen und Lösungen gezielt getrennt. Eigene Texte werden im Testdruck übernommen, ansonsten bleibt Schreibraum. Nach dem Druckdialog wird der spezielle Druckmodus zurückgesetzt, auch nach Abbrechen. Der allgemeine Labordruck zeigt alle Stationen, aber keinen Lösungsanhang.

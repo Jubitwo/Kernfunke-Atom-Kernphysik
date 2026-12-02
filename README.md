@@ -15,8 +15,23 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 | [index.html](./index.html) | Interaktive Lernstrecke mit neun Stationen |
 | [labor.js](./labor.js) | Modelle, Visualisierungen, 45 Auswahlaufgaben und Abschlusstest |
 | [labor.css](./labor.css) | Ergänzende Gestaltung und Druckansicht |
+| [lernpfad.js](./lernpfad.js) | Lernpfad, Fortschritt, „Ich kann …“-Selbstcheck, Begriffe A–Z, Bild-Zoom, Handy-Navigation |
+| [lernpfad.css](./lernpfad.css) | Gestaltung für Selbststudium und Handy |
 | [labor.test.cjs](./labor.test.cjs) | Tests der Physikmodelle, Aufgaben und Verdrahtung |
 | [docs/README.md](./docs/README.md) | Lehrplanbezug, Unterrichtsvorschlag, Sicherheit und Pflege |
+
+## Aufbau für das Selbststudium
+
+- **Lernpfad** auf der Startseite: alle neun Stationen mit Kurzinhalt, Richtzeit und Stand der Selbstchecks; „Weiter, wo du aufgehört hast“.
+- **Jede Station** beginnt mit „Station x von 9“, Richtzeit und **Lernzielen** und endet mit **„Das nimmst du mit“** (Merkkasten), einer **„Ich kann …“-Abhakliste** (aus den Lernzielen), dem Stand der Selbstchecks mit Sprung zum ersten offenen Check und Links zur vorherigen/nächsten Station.
+- **Bausteine sind beschriftet:** *Ausprobieren* (Modellversuch), *Ins Heft* (schriftlicher Auftrag), *Selbstcheck – teste dich* (Auswahlaufgaben mit grün/rot markierter Antwort).
+- **Begriffe A–Z:** über 30 Fachbegriffe mit Suchfeld und Link zur passenden Station.
+
+## Handy
+
+- Stationsreiter als mitlaufende, wischbare Leiste; unten eine feste Leiste mit Zurück · Station x/9 (öffnet Begriffe A–Z) · Weiter.
+- Schaubilder passen sich der Bildschirmbreite an; „⤢ Bild groß anzeigen“ öffnet sie bildschirmfüllend zum Verschieben (Tipp: Handy quer).
+- Große Antwortflächen (mind. 44 px), −/+-Tasten für Protonen, Neutronen und Elektronen, breite Prüfknöpfe.
 
 ## Lernstrecke
 
@@ -36,7 +51,7 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 
 Es werden keine Pakete und kein Build-Schritt benötigt. Den gesamten Ordner herunterladen und [index.html](./index.html) direkt in einem aktuellen Browser öffnen. Alle Funktionen und Schriftarten arbeiten ohne Internet; nur die weiterführenden Quellenlinks benötigen eine Verbindung.
 
-Die Inhaltslinks, Stationsreiter und Browser-Zurück funktionieren zusammen. Die Reiter unterstützen Pfeiltasten sowie Pos1/Ende. „Gesamtes Labor drucken“ zeigt alle neun Stationen ohne Lösungsanhang. Station 9 bietet zusätzlich drei gezielte Druckschaltflächen. Eingetippte Abschlusstest-Antworten werden mitgedruckt, ansonsten erscheint Schreibraum. Antworten und Fortschritt werden nicht gespeichert oder übertragen und gehen beim Neuladen verloren. Es gibt keine Werbung, Analysewerkzeuge oder extern geladenen Schriftarten.
+Die Inhaltslinks, Stationsreiter und Browser-Zurück funktionieren zusammen. Die Reiter unterstützen Pfeiltasten sowie Pos1/Ende. „Gesamtes Labor drucken“ zeigt alle neun Stationen ohne Lösungsanhang. Station 9 bietet zusätzlich drei gezielte Druckschaltflächen. Eingetippte Abschlusstest-Antworten werden mitgedruckt, ansonsten erscheint Schreibraum. Gelöste Checks, gewählte Antworten, abgehakte Lernziele, eingetippte Freitexte und die zuletzt besuchte Station werden **nur im Browser des eigenen Geräts** (localStorage) gespeichert, damit man später weiterlernen kann. Nichts wird übertragen; „Fortschritt auf diesem Gerät löschen“ setzt alles zurück. Auf geteilten Schulgeräten am Ende löschen. Es gibt keine Werbung, Analysewerkzeuge oder extern geladenen Schriftarten.
 
 **Geänderte Direktlinks:** Station 6 ist jetzt Kernenergie, Station 7 Kernwaffen, Station 8 Geschichte und Station 9 Lernzettel/Test. Ein alter Link auf `#station6` öffnet deshalb jetzt die Kraftwerksstation.
 

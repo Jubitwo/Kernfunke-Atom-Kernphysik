@@ -289,3 +289,25 @@ test('Kraftwerk: Regelstäbe steuern Spaltrate, Wärme, Strom und Abwärme konsi
   assert.ok((reactorDrawing(reactorState(0)).match(/data-neutron="true"/g) || []).length > (reactorDrawing(reactorState(70)).match(/data-neutron="true"/g) || []).length);
   for (const bad of [-1, 101, NaN]) assert.throws(() => reactorState(bad), RangeError);
 });
+
+test('Lernpfad: Lernziele, Merke, Selbstcheck, Begriffe und Handy-Navigation sind verdrahtet', () => {
+  const { questions, questionStations } = require('./labor.js');
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const script = fs.readFileSync(path.join(__dirname, 'lernpfad.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, 'lernpfad.css'), 'utf8');
+  for (let index = 1; index <= 9; index++) {
+    assert.match(html, new RegExp(`data-ziele="station${index}"`));
+    assert.match(html, new RegExp(`data-selbstcheck="station${index}"`));
+    assert.match(html, new RegExp(`data-station-nav="${index}"`));
+    assert.match(html, new RegExp(`data-stand="station${index}"`));
+  }
+  assert.equal((html.match(/class="lo-merke merke-station"/g) || []).length, 9);
+  for (const question of questions) assert.ok(questionStations[question.group] >= 1 && questionStations[question.group] <= 8);
+  for (const id of ['glossar', 'glossar-filter', 'bild-dialog', 'bild-gross', 'mobil-zurueck', 'mobil-weiter', 'mobil-station', 'fortschritt-balken', 'fortschritt-loeschen', 'weiter-lernen'])
+    assert.match(html, new RegExp(`id="${id}"`));
+  assert.ok((html.match(/class="glossar-eintrag"/g) || []).length >= 30);
+  assert.match(html, /src="lernpfad\.js"/);
+  assert.match(html, /href="lernpfad\.css"/);
+  assert.match(script, /kernfunke:fortschritt/);
+  assert.doesNotMatch(css, /min-width:\s*540px/);
+});
