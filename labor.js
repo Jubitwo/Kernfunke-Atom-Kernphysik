@@ -439,29 +439,65 @@
   function atomDrawing(info) {
     const shells = shellDistribution(info.electrons);
     const names = ['K', 'L', 'M', 'N'];
-    let content = '';
+    const cx = 350;
+    const cy = 322;
+    const defs = '<defs>'
+      + '<radialGradient id="ad-p" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffd9b0"/><stop offset=".55" stop-color="#ee8f4a"/><stop offset="1" stop-color="#b8571c"/></radialGradient>'
+      + '<radialGradient id="ad-n" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#e3f1e6"/><stop offset=".55" stop-color="#8fbf9b"/><stop offset="1" stop-color="#4f8360"/></radialGradient>'
+      + '<radialGradient id="ad-e" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#e6f3ff"/><stop offset=".6" stop-color="#4f9be0"/><stop offset="1" stop-color="#1d5bd8"/></radialGradient>'
+      + '<radialGradient id="ad-huelle" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#dfeafc" stop-opacity=".9"/><stop offset="1" stop-color="#dfeafc" stop-opacity="0"/></radialGradient>'
+      + '</defs>';
+    let content = defs;
+    const outer = 62 + shells.filter(Boolean).length * 48;
+    content += `<circle cx="${cx}" cy="${cy}" r="${outer + 18}" fill="url(#ad-huelle)"/>`;
     shells.forEach((count, index) => {
       if (!count) return;
-      const radius = 90 + index * 45;
-      content += `<circle data-shell="${names[index]}" cx="350" cy="275" r="${radius}" fill="none" stroke="#789bb6" stroke-width="2"/>`;
-      content += text(350 + radius * 0.72, 275 - radius * 0.72 - 12, `${names[index]}: ${count}`, 17);
+      const radius = 62 + (index + 1) * 48;
+      const base = Math.PI / 2 + index * 0.35 + (count > 1 ? Math.PI / count : 0);
+      const labelAngle = base + Math.PI * (count > 1 ? 1 / count : 1) + (count > 1 && count % 2 === 0 ? 2 * Math.PI * Math.floor(count / 2 - 1) / count : 0);
+      content += `<circle data-shell="${names[index]}" cx="${cx}" cy="${cy}" r="${radius}" fill="none" stroke="#9fb6cf" stroke-width="2" stroke-dasharray="${index ? '6 5' : '0'}"/>`;
+      const lx = cx + radius * Math.cos(labelAngle);
+      const ly = cy + radius * Math.sin(labelAngle);
+      content += `<g><rect x="${(lx - 22).toFixed(1)}" y="${(ly - 13).toFixed(1)}" width="44" height="24" rx="12" fill="#1e2a38"/><text x="${lx.toFixed(1)}" y="${(ly + 5).toFixed(1)}" font-size="14" text-anchor="middle" style="fill:#f2b705" font-weight="700">${names[index]}·${count}</text></g>`;
       for (let i = 0; i < count; i++) {
-        const angle = 2 * Math.PI * i / count - Math.PI / 2;
-        content += `<g data-electron-shell="${names[index]}">${circle(350 + Math.cos(angle) * radius, 275 + Math.sin(angle) * radius, 10, '#92c5ed', '−', 'electron')}</g>`;
+        const angle = 2 * Math.PI * i / count + base;
+        const ex = cx + Math.cos(angle) * radius;
+        const ey = cy + Math.sin(angle) * radius;
+        content += `<g data-electron-shell="${names[index]}" data-particle="electron"><circle cx="${ex.toFixed(1)}" cy="${ey.toFixed(1)}" r="9.5" fill="url(#ad-e)" stroke="#123c8c" stroke-width="1"/><text x="${ex.toFixed(1)}" y="${(ey + 4.5).toFixed(1)}" font-size="13" text-anchor="middle" style="fill:#fff" font-weight="700">−</text></g>`;
       }
     });
+    // Kern: Nukleonen dicht gepackt (Sonnenblumen-Muster), Protonen und Neutronen gemischt
     const total = info.protons + info.neutrons;
+    const r = total > 30 ? 6.2 : 7.5;
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    const order = [];
+    let p = info.protons;
+    let n = info.neutrons;
     for (let i = 0; i < total; i++) {
-      const columns = Math.ceil(Math.sqrt(total));
-      const rows = Math.ceil(total / columns);
-      const x = 350 + ((i % columns) - (columns - 1) / 2) * 15;
-      const y = 275 + (Math.floor(i / columns) - (rows - 1) / 2) * 15;
-      const proton = i < info.protons;
-      content += circle(x, y, 7, proton ? '#edb078' : '#95bda0', proton ? '+' : '', proton ? 'proton' : 'neutron');
+      const wantProton = p > 0 && (n === 0 || p / (p + n) >= 0.5 ? (i % 2 === 0 || n === 0) : i % 2 === 1);
+      if (wantProton && p > 0) { order.push(true); p--; } else if (n > 0) { order.push(false); n--; } else { order.push(true); p--; }
     }
-    content += text(350, 25, `${info.symbol}-${info.mass} · ${info.protons} p⁺ · ${info.neutrons} n · ${info.electrons} e⁻`, 19);
-    content += text(350, 540, `Ladung: ${info.chargeLabel} · Schalen ${shells.map((n, i) => `${names[i]} ${n}`).join(' | ')}`, 18);
-    return svg(content, `Schalenbild mit ${info.protons} Protonen, ${info.neutrons} Neutronen und ${info.electrons} Elektronen. Schalenbesetzung ${shells.join(', ')}.`, 700, 565);
+    const nuc = [];
+    for (let i = 0; i < total; i++) {
+      const rad = r * 1.05 * Math.sqrt(i + 0.5);
+      nuc.push([cx + rad * Math.cos(i * golden), cy + rad * Math.sin(i * golden), order[i]]);
+    }
+    const coreR = r * 1.05 * Math.sqrt(total) + r + 4;
+    content += `<circle cx="${cx}" cy="${cy}" r="${coreR.toFixed(1)}" fill="#fff8ec" stroke="#e7c9a3" stroke-width="1.5"/>`;
+    nuc.reverse().forEach(([x, y, proton]) => {
+      content += `<g data-particle="${proton ? 'proton' : 'neutron'}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="url(#ad-${proton ? 'p' : 'n'})" stroke="${proton ? '#9a4612' : '#3f6c4d'}" stroke-width=".8"/>${proton && r > 7 ? `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-size="10" text-anchor="middle" style="fill:#fff" font-weight="700">+</text>` : ''}</g>`;
+    });
+    const top = cy - outer - 78;
+    content += `<text x="${cx}" y="${top + 28}" font-size="21" text-anchor="middle" font-weight="700">${info.symbol}-${info.mass}</text>`;
+    content += `<text x="${cx}" y="${top + 52}" font-size="15" text-anchor="middle" style="fill:#4a5a6e">${info.protons} Protonen · ${info.neutrons} Neutronen · ${info.electrons} Elektronen · Ladung ${info.chargeLabel}</text>`;
+    const legend = [['url(#ad-p)', 'Proton (+)'], ['url(#ad-n)', 'Neutron (0)'], ['url(#ad-e)', 'Elektron (−)']];
+    legend.forEach(([fill, label], k) => {
+      const x = cx - 210 + k * 150;
+      content += `<circle cx="${x}" cy="${cy + outer + 40}" r="8" fill="${fill}"/><text x="${x + 14}" y="${cy + outer + 45}" font-size="14">${label}</text>`;
+    });
+    content += `<text x="${cx}" y="${cy + outer + 70}" font-size="13" text-anchor="middle" style="fill:#6b7889">Nicht maßstäblich: Wäre der Kern so groß wie hier,</text><text x="${cx}" y="${cy + outer + 88}" font-size="13" text-anchor="middle" style="fill:#6b7889">läge die Hülle Hunderte Meter bis Kilometer weit weg.</text>`;
+    const half = Math.max(outer + 30, 300);
+    return `<svg viewBox="${cx - half} ${top} ${2 * half} ${outer * 2 + 178}" role="img" aria-label="Schalenbild mit ${info.protons} Protonen, ${info.neutrons} Neutronen und ${info.electrons} Elektronen. Schalenbesetzung ${shells.join(', ')}.">${content}</svg>`;
   }
 
   const shieldDescriptions = {
@@ -969,7 +1005,7 @@
       const requested = location.hash.slice(1);
       const id = tabs.some(tab => tab.dataset.tab === requested) ? requested : 'station1';
       showTab(id);
-      if (location.hash === `#${id}`) $(`#${id}`).scrollIntoView({ block: 'start' });
+      if (location.hash === `#${id}`) $(`#${id}`).scrollIntoView({ block: 'start', behavior: 'instant' });
     }
     window.addEventListener('hashchange', syncHash);
     syncHash();

@@ -19,6 +19,7 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 | [lernpfad.css](./lernpfad.css) | Gestaltung für Selbststudium und Handy |
 | [arbeitsmappe.js](./arbeitsmappe.js) | Arbeitsblätter je Station, Lösungssperre (3 Fragen), Entschlüsseln der Lösungen |
 | [fotos.js](./fotos.js) | Originalfotos vergrößern |
+| [vertiefung.js](./vertiefung.js) | Strahlungsbilder, Zerfall in Zeitlupe, Dosis-Leiter, Dosis-Rechner |
 | [bilder/](./bilder/) | Originalfotos von Wikimedia Commons (verkleinert), Nachweis in der Seite |
 | [arbeitsmappe/](./arbeitsmappe/) | Arbeitsmappe Radioaktivität Kl. 10: 13 einzelne Arbeitsblätter, komplette Mappe, Lösungen nur verschlüsselt (`loesungen.kfx`) |
 | [kernfunke-design.css](./kernfunke-design.css) | Design im Stil der Arbeitsmappe Radioaktivität: Navy, Warngelb, Strahlenzeichen, beschriftete Kästen |
@@ -32,9 +33,17 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 - **Bausteine sind beschriftet:** *Ausprobieren* (Modellversuch), *Ins Heft* (schriftlicher Auftrag), *Selbstcheck – teste dich* (Auswahlaufgaben mit grün/rot markierter Antwort).
 - **Begriffe A–Z:** über 30 Fachbegriffe mit Suchfeld und Link zur passenden Station.
 
+## Visualisierungen
+
+- **Baumeister:** Atombild mit dicht gepacktem Kern, schattierten Teilchen, beschrifteten Schalen und Hinweis auf den Maßstab.
+- **Orbitalmodell:** Erklärung von 1s, 2s und 2p mit Formenbild (px, py, pz), Kästchenschema für Kohlenstoff und was „Ortsmessungen sammeln“ bedeutet.
+- **Kann man Atome sehen?** Erklärung des Rastertunnelmikroskops mit Skizze.
+- **Strahlungsfinder:** Bild in jeder α-, β- und γ-Karte und „Zerfall in Zeitlupe“ (animiert: U-238 → Th-234 + α, C-14 → N-14 + e⁻ + Antineutrino, Ba-137m → Ba-137 + γ, dazu das elektromagnetische Spektrum).
+- **Messlabor:** Becquerel und Sievert mit Regen-Vergleich, Milli/Mikro, Becquerel-Beispielen, logarithmischer Dosis-Leiter und Dosis-Rechner.
+
 ## Originalfotos
 
-- Rund 35 echte Aufnahmen von Wikimedia Commons in den Stationen: Forschende (Becquerel, Curie, Rutherford, Bohr, Schrödinger, Hahn, Meitner), Atome im Rastertunnelmikroskop, Becquerels Fotoplatte, Nebelkammer, Zählrohre, Hahns Arbeitstisch, Kernkraftwerk Neckarwestheim, Brennstofftabletten, Tscherenkow-Licht, die ersten Atombomben, Hiroshima und Nagasaki, Tschernobyl und Fukushima.
+- Rund 40 echte Aufnahmen von Wikimedia Commons in den Stationen: Forschende (Becquerel, Curie, Rutherford, Bohr, Schrödinger, Hahn, Meitner), Atome im Rastertunnelmikroskop, Becquerels Fotoplatte, Nebelkammer, Zählrohre, Hahns Arbeitstisch, Kernkraftwerk Neckarwestheim, Brennstofftabletten, Tscherenkow-Licht, die ersten Atombomben, Hiroshima und Nagasaki, Tschernobyl und Fukushima.
 - Unter jedem Foto stehen Urheber, Lizenz und Link zur Originaldatei; am Seitenende gibt es einen vollständigen Bildnachweis. Die Dateien liegen verkleinert im Ordner `bilder/`. Antippen öffnet das Foto groß.
 - Station 8 hat eine Vertiefung **Die Liquidatoren von Tschernobyl** auf Grundlage des Artikels von Tilav Rasul-Zade im Energiewende-Magazin der EWS Schönau (25.04.2021) mit IAEA-Aufnahmen. Die Archivfotos der „Union der Tschernobyl-Invaliden“ aus dem Artikel sind nicht frei lizenziert und deshalb nur verlinkt.
 

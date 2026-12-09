@@ -33,7 +33,7 @@
   };
   const stationIndex = id => Math.max(0, stations.findIndex(station => station.id === id));
   const goTo = id => {
-    if (location.hash === `#${id}`) $(`#${id}`).scrollIntoView({ block: 'start' });
+    if (location.hash === `#${id}`) $(`#${id}`).scrollIntoView({ block: 'start', behavior: 'instant' });
     else location.hash = id;
   };
 

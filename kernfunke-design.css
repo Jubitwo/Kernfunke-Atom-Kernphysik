@@ -219,3 +219,69 @@ caption { color: var(--kf-navy); }
 .fragen-aktionen { display: flex; flex-wrap: wrap; gap: .5rem; }
 .loesung-knopf.gesperrt { opacity: .75; border-style: dashed; border-color: var(--kf-navy); background: #fff; color: var(--kf-navy) !important; cursor: pointer; }
 @media (max-width: 700px) { .fragen-aktionen button { flex: 1 1 100%; min-height: 48px; } }
+
+/* ---------- Orbitalmodell: Hintergrund ---------- */
+.orbital-hintergrund { margin: 1rem 0; padding: 1rem; border: 1px solid var(--kf-rand); border-left: 5px solid var(--lo-blau); border-radius: 0 12px 12px 0; background: #fff; }
+.orbital-hintergrund h4 { margin: .2rem 0 .5rem; }
+.oh-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 1rem; align-items: start; }
+.oh-raster ul { padding-left: 1.2rem; margin: 0 0 .6rem; }
+.oh-raster li { margin: .35rem 0; }
+.oh-merke { padding: .6rem .8rem; border-radius: 8px; background: var(--kf-gelb-hell); }
+.oh-svg { width: 100%; height: auto; }
+@media (max-width: 760px) { .oh-raster { grid-template-columns: 1fr; } }
+
+/* ---------- Atome sehen: Bild + Erklärung ---------- */
+.foto-galerie.einzeln .foto-raster { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); align-items: start; }
+.stm-erklaerung { color: #e8edf3; }
+.stm-erklaerung h4 { margin: 0 0 .5rem; color: #fff; }
+.stm-erklaerung ul { padding-left: 1.1rem; margin: .5rem 0; }
+.stm-erklaerung li { margin: .4rem 0; line-height: 1.45; }
+.stm-svg { width: 100%; max-width: 340px; height: auto; background: #f4f8fc; border-radius: 10px; padding: .3rem; }
+.stm-zahl { padding: .55rem .75rem; border-radius: 8px; background: #2b3a4d; color: #fff; }
+.stm-zahl strong { color: var(--kf-gelb); }
+@media (max-width: 700px) { .foto-galerie.einzeln .foto-raster { grid-template-columns: 1fr; } }
+
+/* ---------- Strahlungskarten mit Bild ---------- */
+.strahl-bild { margin: .2rem 0 .6rem; padding: .3rem; border-radius: 10px; background: var(--kf-flaeche); }
+.strahl-bild svg { display: block; width: 100%; max-width: 280px; height: auto; margin: 0 auto; }
+
+/* ---------- Zerfall in Zeitlupe ---------- */
+.zeitlupe { margin: 1.6rem 0; padding: 1rem; border-left: 4px solid var(--kf-experiment); border-radius: 0 12px 12px 0; background: var(--kf-experiment-hell); }
+.zeitlupe .kf-label { color: var(--kf-experiment); margin: 0; }
+.zeitlupe h3 { margin: .2rem 0 .6rem; }
+.zl-titel { font-weight: 700; margin: .6rem 0 .3rem; }
+.zl-buehne svg { width: 100%; height: auto; background: #fff; border-radius: 10px; }
+.zl-bilanz { font-weight: 700; color: var(--lo-orange-text, #a64a00); }
+.zl-spektrum { margin: .6rem 0; padding: .6rem; border-radius: 10px; background: #fff; }
+.zl-spektrum svg { width: 100%; height: auto; }
+.zl-svg .flug, .zl-svg .spur, .zl-svg .umwandlung, .zl-svg .glimmen { transform-box: view-box; }
+.zl-alpha .flug-alpha { animation: kf-flug-alpha 1.6s .5s ease-in both; }
+.zl-alpha .spur-alpha { animation: kf-ein 1.2s 1s both; }
+@keyframes kf-flug-alpha { from { transform: translate(-60px, 0); opacity: 0; } 15% { opacity: 1; } to { transform: translate(330px, 0); } }
+.zl-beta .umwandlung { animation: kf-ein .6s .1s both; }
+.zl-beta .flug-elektron { animation: kf-flug-e 1.8s .9s ease-in both; }
+.zl-beta .flug-neutrino { animation: kf-flug-nu 1.8s .9s linear both; }
+@keyframes kf-flug-e { from { transform: translate(-40px, 18px); opacity: 0; } 15% { opacity: 1; } to { transform: translate(250px, -30px); } }
+@keyframes kf-flug-nu { from { transform: translate(-40px, -18px); opacity: 0; } 15% { opacity: 1; } to { transform: translate(360px, 30px); opacity: .9; } }
+.zl-gamma .glimmen { animation: kf-glimmen 2.4s ease-out both; }
+.zl-gamma .flug-gamma { animation: kf-flug-g 1.4s .6s linear both; }
+@keyframes kf-glimmen { from { opacity: .95; } 35% { opacity: .95; } to { opacity: 0; } }
+@keyframes kf-flug-g { from { transform: translate(-60px, 0); opacity: 0; } 10% { opacity: 1; } to { transform: translate(250px, 0); } }
+@keyframes kf-ein { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .zl-svg * { animation: none !important; } }
+
+/* ---------- Becquerel und Sievert ---------- */
+.einheiten { margin: 1.6rem 0; padding: 1rem; border: 1px solid var(--kf-rand); border-top: 5px solid var(--kf-gelb); border-radius: 14px; background: #fff; }
+.einheiten .kf-label { margin: 0; color: var(--kf-gelb-dunkel); }
+.einheiten h3 { margin-top: .2rem; }
+.einheiten h4 { margin: .2rem 0 .5rem; }
+.einheiten .regen { border-left: 4px solid var(--kf-info); background: var(--kf-info-hell); }
+.einheiten-tab { width: auto; border: 0; }
+.einheiten-tab th, .einheiten-tab td { padding: .25rem .6rem; border: 0; background: none; font-variant-numeric: tabular-nums; }
+.einheiten-tab th { color: var(--kf-navy); text-align: right; }
+.bq-beispiele { margin: 1rem 0; }
+.dosis-leiter svg { width: 100%; height: auto; background: #fff; border: 1px solid var(--kf-rand); border-radius: 10px; }
+.dosis-leiter { overflow-x: auto; }
+@media (max-width: 700px) { .dosis-leiter svg { min-width: 620px; } }
+#dosis-rechner select { max-width: 100%; }
+.foto-galerie.einzeln .foto-knopf img { height: auto; }
