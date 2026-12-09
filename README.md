@@ -13,11 +13,13 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 | Datei | Zweck |
 |---|---|
 | [index.html](./index.html) | Interaktive Lernstrecke mit neun Stationen |
-| [labor.js](./labor.js) | Modelle, Visualisierungen, 46 Auswahlaufgaben und Abschlusstest |
+| [labor.js](./labor.js) | Modelle, Visualisierungen, 48 Auswahlaufgaben und Abschlusstest |
 | [labor.css](./labor.css) | Ergänzende Gestaltung und Druckansicht |
 | [lernpfad.js](./lernpfad.js) | Lernpfad, Fortschritt, „Ich kann …“-Selbstcheck, Begriffe A–Z, Bild-Zoom, Handy-Navigation |
 | [lernpfad.css](./lernpfad.css) | Gestaltung für Selbststudium und Handy |
-| [arbeitsmappe.js](./arbeitsmappe.js) | Arbeitsblätter je Station, Lösungssperre (10 Minuten Lernzeit), Entschlüsseln der Lösungen |
+| [arbeitsmappe.js](./arbeitsmappe.js) | Arbeitsblätter je Station, Lösungssperre (3 Fragen), Entschlüsseln der Lösungen |
+| [fotos.js](./fotos.js) | Originalfotos vergrößern |
+| [bilder/](./bilder/) | Originalfotos von Wikimedia Commons (verkleinert), Nachweis in der Seite |
 | [arbeitsmappe/](./arbeitsmappe/) | Arbeitsmappe Radioaktivität Kl. 10: 13 einzelne Arbeitsblätter, komplette Mappe, Lösungen nur verschlüsselt (`loesungen.kfx`) |
 | [kernfunke-design.css](./kernfunke-design.css) | Design im Stil der Arbeitsmappe Radioaktivität: Navy, Warngelb, Strahlenzeichen, beschriftete Kästen |
 | [labor.test.cjs](./labor.test.cjs) | Tests der Physikmodelle, Aufgaben und Verdrahtung |
@@ -30,12 +32,18 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 - **Bausteine sind beschriftet:** *Ausprobieren* (Modellversuch), *Ins Heft* (schriftlicher Auftrag), *Selbstcheck – teste dich* (Auswahlaufgaben mit grün/rot markierter Antwort).
 - **Begriffe A–Z:** über 30 Fachbegriffe mit Suchfeld und Link zur passenden Station.
 
+## Originalfotos
+
+- Rund 35 echte Aufnahmen von Wikimedia Commons in den Stationen: Forschende (Becquerel, Curie, Rutherford, Bohr, Schrödinger, Hahn, Meitner), Atome im Rastertunnelmikroskop, Becquerels Fotoplatte, Nebelkammer, Zählrohre, Hahns Arbeitstisch, Kernkraftwerk Neckarwestheim, Brennstofftabletten, Tscherenkow-Licht, die ersten Atombomben, Hiroshima und Nagasaki, Tschernobyl und Fukushima.
+- Unter jedem Foto stehen Urheber, Lizenz und Link zur Originaldatei; am Seitenende gibt es einen vollständigen Bildnachweis. Die Dateien liegen verkleinert im Ordner `bilder/`. Antippen öffnet das Foto groß.
+- Station 8 hat eine Vertiefung **Die Liquidatoren von Tschernobyl** auf Grundlage des Artikels von Tilav Rasul-Zade im Energiewende-Magazin der EWS Schönau (25.04.2021) mit IAEA-Aufnahmen. Die Archivfotos der „Union der Tschernobyl-Invaliden“ aus dem Artikel sind nicht frei lizenziert und deshalb nur verlinkt.
+
 ## Arbeitsmappe und Lösungssperre
 
-- Die 13 Arbeitsblätter der Arbeitsmappe Radioaktivität hängen als einzelne PDFs an den passenden Stationen (S2: AB 4 · S3: AB 3, 6, 11 · S4: AB 1, 2, 5, 7 · S5: AB 8 · S6: AB 9 · S7: AB 10 · S9: AB 12, 13); auf der Startseite gibt es die komplette Mappe.
-- Die Lösungs-Knöpfe sind zunächst transparent und gesperrt (Countdown). Erst nach **10 Minuten Lernzeit** auf der Seite werden sie anklickbar. Gezählt wird nur, solange die Seite sichtbar ist; die Zeit wird pro Gerät/Browser gespeichert. Ändern: `FREIGABE_MINUTEN` in `arbeitsmappe.js`.
-- Die Lösungs-PDF liegt nur AES-verschlüsselt im Repository und wird erst nach der Freigabe im Browser entschlüsselt (funktioniert über https, also auf GitHub Pages; nicht beim Öffnen als lokale Datei). Das ist eine Hürde gegen schnelles Nachschauen, aber **kein echter Schutz**: Wer den Quelltext liest, findet den Schlüssel.
-- Neue Lösungen verschlüsseln: neue Lösungs-PDF mit AES-256-GCM verschlüsseln (12 Byte IV vorangestellt) und den Schlüssel in `arbeitsmappe.js` ersetzen.
+- Die 15 Arbeitsblätter der Arbeitsmappe Radioaktivität hängen als einzelne PDFs an den passenden Stationen (S2: AB 4 · S3: AB 3, 6, 11 · S4: AB 1, 2, 5, 7 · S5: AB 8 · S6: AB 9 · S7: AB 10 · S8: AB 14, 15 · S9: AB 12, 13); auf der Startseite gibt es die komplette Mappe (31 Seiten).
+- Neu in der Mappe: **AB 14 Die Liquidatoren von Tschernobyl** (Aufgaben 76–81) und **AB 15 Originalaufnahmen als Quellen** (Aufgaben 82–87), beide mit Originalfotos und Lösungen.
+- Die Lösungs-Knöpfe sind gesperrt. Wer eine Lösung öffnen will, beantwortet **drei zufällige Fragen** zur passenden Station; nur wenn alle drei stimmen, wird freigeschaltet. Bei Fehlern gibt es Erklärungen und neue Fragen. Die Freischaltung gilt, bis der Tab geschlossen wird. Ändern: `FRAGEN_ANZAHL` in `arbeitsmappe.js`.
+- Die Lösungs-PDF liegt nur AES-verschlüsselt im Repository und wird erst nach der Freischaltung im Browser entschlüsselt (funktioniert über https, also auf GitHub Pages; nicht beim Öffnen als lokale Datei). Das ist eine Hürde gegen schnelles Nachschauen, aber **kein echter Schutz**: Wer den Quelltext liest, findet den Schlüssel und die Antworten.
 
 ## Handy
 
@@ -55,7 +63,7 @@ Interaktive Lernstrecke für die Realschule Baden-Württemberg (Klasse 10, M-Niv
 8. **Geschichte:** Becquerel, Marie und Pierre Curie, Hahn, Straßmann, Meitner und Frisch historisch einordnen; Reaktorunfälle Tschernobyl 1986 und Fukushima 2011 mit Vergleichstabelle, mit erweiterten Fragen.
 9. **Lernzettel & Abschlusstest:** Merkwissen, Selbstcheck, 18 offene Grundaufgaben und ein freiwilliger Zusatz. Lernzettel, Test ohne Lösungen und Vergleichslösungen sind einzeln druckbar.
 
-46 Auswahlaufgaben, eine Zahlenaufgabe und eine Einstellaufgabe bieten automatische Rückmeldung (48 Lernchecks). Der Abschlusstest umfasst 18 Grundaufgaben und einen freiwilligen Zusatz. Schriftliche Forscheraufträge, ein sicheres Münzexperiment und freie Bewertungsaufgaben ergänzen die Lernstrecke. Der separate Abschlusstest wird anhand von Vergleichskriterien selbst geprüft, nicht automatisch benotet.
+48 Auswahlaufgaben, eine Zahlenaufgabe und eine Einstellaufgabe bieten automatische Rückmeldung (50 Lernchecks). Der Abschlusstest umfasst 18 Grundaufgaben und einen freiwilligen Zusatz. Schriftliche Forscheraufträge, ein sicheres Münzexperiment und freie Bewertungsaufgaben ergänzen die Lernstrecke. Der separate Abschlusstest wird anhand von Vergleichskriterien selbst geprüft, nicht automatisch benotet.
 
 ## Lokal starten
 

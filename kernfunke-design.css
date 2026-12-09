@@ -161,3 +161,61 @@ caption { color: var(--kf-navy); }
   .ab-station { justify-self: start; }
 }
 @media print { .arbeitsmappe, .arbeitsblatt-kasten { display: none !important; } }
+
+/* ---------- Originalfotos ---------- */
+.foto-galerie { margin: 1.6rem 0; padding: 1rem; border-radius: 14px; background: var(--kf-navy); color: #e8edf3; }
+.foto-galerie h3 { margin: .1rem 0 .4rem; color: #fff; }
+.foto-galerie .hint { color: #b9c6d6; margin: 0 0 .8rem; }
+.galerie-label { margin: 0; color: var(--kf-gelb) !important; }
+.foto-galerie.ernst { border-left: 6px solid var(--kf-rot); }
+.foto-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .8rem; }
+.foto-galerie.einzeln .foto-raster { grid-template-columns: minmax(0, 420px); }
+.foto { margin: 0; display: flex; flex-direction: column; background: #fff; border-radius: 10px; overflow: hidden; color: var(--kf-navy); }
+.foto-knopf { display: block; width: 100%; padding: 0 !important; min-height: 0 !important; border: 0 !important; border-radius: 0 !important; background: #0f1620 !important; cursor: zoom-in; }
+.foto-knopf img { display: block; width: 100%; height: 190px; object-fit: cover; object-position: 50% 30%; transition: transform .3s; }
+.foto-knopf:hover img, .foto-knopf:focus-visible img { transform: scale(1.03); }
+.foto figcaption { padding: .55rem .7rem .7rem; font-size: .88rem; line-height: 1.4; }
+.bildquelle { display: block; margin-top: .35rem; color: #6b7889; font-size: .72rem; line-height: 1.35; }
+.bildquelle a { color: inherit; }
+.foto-gross { margin: 1rem 0; }
+.foto-gross .foto-knopf img { height: auto; max-height: 420px; object-fit: contain; }
+.liquidatoren { margin: 2rem 0 1.4rem; padding: 1.1rem; border: 1px solid var(--kf-rand); border-top: 5px solid var(--kf-rot); border-radius: 14px; background: #fff; }
+.liquidatoren .galerie-label { color: var(--kf-rot) !important; }
+.liquidatoren h3 { margin-top: .2rem; }
+.liquidatoren .foto-raster { margin: 1rem 0; }
+.liquidatoren .foto { border: 1px solid var(--kf-rand); }
+.lead-klein { font-size: 1.05rem; line-height: 1.55; }
+.quellenhinweis { color: #5d6b7c; font-size: .82rem; line-height: 1.45; }
+.bild-gross.foto-ansicht { text-align: center; }
+.bild-gross.foto-ansicht img { display: block; max-width: 100%; max-height: calc(100dvh - 12rem); margin: 0 auto; border-radius: 8px; }
+.bild-gross.foto-ansicht figcaption { max-width: 760px; margin: .7rem auto 0; text-align: left; line-height: 1.45; }
+.nachweis-liste { padding-left: 1.3rem; font-size: .85rem; line-height: 1.5; }
+.nachweis-liste li { margin: .3rem 0; }
+@media (max-width: 700px) {
+  .foto-galerie { margin-left: -.35rem; margin-right: -.35rem; padding: .85rem; }
+  .foto-knopf img { height: 210px; }
+}
+@media print {
+  .foto-galerie { background: #fff; color: #000; border: 1px solid #999; break-inside: avoid; }
+  .foto-galerie h3, .foto-galerie .hint { color: #000; }
+  .foto-knopf img { height: 120px; }
+  .foto-raster { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- Lösungssperre: drei Fragen ---------- */
+.fragen-dialog { width: min(720px, 100vw - 1rem); }
+.fragen-form { padding: .9rem 1rem 1.1rem; }
+.fragen-feld { margin: 0 0 .8rem; padding: .7rem .8rem; border: 1px solid var(--kf-rand); border-radius: 10px; }
+.fragen-feld legend { padding: 0 .3rem; font-weight: 700; line-height: 1.4; }
+.fragen-feld label { display: flex; gap: .55rem; align-items: flex-start; min-height: 44px; margin: .35rem 0; padding: .5rem .65rem; border: 1px solid var(--kf-rand); border-radius: 8px; cursor: pointer; line-height: 1.4; }
+.fragen-feld label:has(input:checked) { border-color: var(--lo-blau); background: var(--lo-blau-hell); }
+.fragen-feld input { flex: none; width: 1.2rem; height: 1.2rem; margin-top: .1rem; }
+.fragen-feld.ok { border-color: var(--kf-selbst); background: var(--kf-selbst-hell); }
+.fragen-feld.bad { border-color: var(--kf-rot); background: var(--kf-rot-hell); }
+.fragen-erklaerung { margin: .4rem 0 0; font-size: .92rem; }
+.fragen-rueckmeldung { font-weight: 700; min-height: 1.4em; }
+.fragen-rueckmeldung.ok { color: var(--kf-selbst); }
+.fragen-rueckmeldung.bad { color: var(--kf-rot); }
+.fragen-aktionen { display: flex; flex-wrap: wrap; gap: .5rem; }
+.loesung-knopf.gesperrt { opacity: .75; border-style: dashed; border-color: var(--kf-navy); background: #fff; color: var(--kf-navy) !important; cursor: pointer; }
+@media (max-width: 700px) { .fragen-aktionen button { flex: 1 1 100%; min-height: 48px; } }

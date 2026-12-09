@@ -202,7 +202,7 @@ test('Jeder Schritt der Uran-Radium-Reihe erfüllt die Alpha- oder Beta-Bilanz',
 });
 
 test('Alle 46 Auswahlaufgaben haben genau eine richtige Option und eine fachliche Erklärung', () => {
-  assert.equal(questions.length, 46);
+  assert.equal(questions.length, 48);
   assert.equal(new Set(questions.map(q => q.id)).size, questions.length);
   for (const question of questions) {
     assert.ok(question.prompt.trim());
@@ -312,16 +312,16 @@ test('Lernpfad: Lernziele, Merke, Selbstcheck, Begriffe und Handy-Navigation sin
   assert.doesNotMatch(css, /min-width:\s*540px/);
 });
 
-test('Arbeitsmappe: 13 Arbeitsblätter vorhanden, Lösung nur verschlüsselt, Sperre 10 Minuten', () => {
-  const { ARBEITSBLAETTER, FREIGABE_MINUTEN, MAPPE, LOESUNG } = require('./arbeitsmappe.js');
+test('Arbeitsmappe: 15 Arbeitsblätter vorhanden, Lösung nur verschlüsselt, Sperre mit 3 Fragen', () => {
+  const { ARBEITSBLAETTER, FRAGEN_ANZAHL, MAPPE, LOESUNG } = require('./arbeitsmappe.js');
   const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
-  assert.equal(ARBEITSBLAETTER.length, 13);
-  assert.equal(FREIGABE_MINUTEN, 10);
+  assert.equal(ARBEITSBLAETTER.length, 15);
+  assert.equal(FRAGEN_ANZAHL, 3);
   for (const ab of ARBEITSBLAETTER) {
     const pdf = fs.readFileSync(path.join(__dirname, ab.datei));
     assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', ab.datei);
     assert.match(html, new RegExp(`data-arbeitsblaetter="station${ab.station}"`));
-    assert.ok(ab.loesungSeite >= 1 && ab.loesungSeite <= 3);
+    assert.ok(ab.loesungSeite >= 1 && ab.loesungSeite <= 4);
   }
   assert.ok(fs.existsSync(path.join(__dirname, MAPPE)));
   const verschluesselt = fs.readFileSync(path.join(__dirname, LOESUNG));
@@ -330,4 +330,17 @@ test('Arbeitsmappe: 13 Arbeitsblätter vorhanden, Lösung nur verschlüsselt, Sp
   assert.ok(!dateien.some(name => /l(oe|ö)sung/i.test(name) && name.endsWith('.pdf')), 'keine unverschlüsselte Lösungs-PDF im Repository');
   assert.match(html, /src="arbeitsmappe\.js"/);
   assert.match(html, /id="lernzeit-status"/);
+});
+
+test('Originalfotos: jedes eingebundene Foto existiert, hat Alternativtext und Quellenangabe', () => {
+  const html = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8');
+  const bilder = [...html.matchAll(/<img src="(bilder\/[^"]+)"[^>]*alt="([^"]+)"/g)];
+  assert.ok(bilder.length >= 30);
+  for (const [, datei] of bilder) assert.ok(fs.existsSync(path.join(__dirname, datei)), datei);
+  const figuren = html.split('<figure class="foto').length - 1;
+  const quellen = html.split('class="bildquelle"').length - 1;
+  assert.equal(figuren, quellen);
+  assert.match(html, /id="bildnachweis"/);
+  assert.match(html, /id="liquidatoren"/);
+  assert.match(html, /ews-schoenau\.de/);
 });

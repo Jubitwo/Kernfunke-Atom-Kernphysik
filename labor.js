@@ -245,6 +245,12 @@
     { id: 'fukushima', group: 'history', prompt: 'Womit begann der Unfall von Fukushima am 11. März 2011?',
       options: ['Mit einem Erdbeben und einem Tsunami; danach fiel die Stromversorgung für die Kühlung aus.', 'Mit einem Flugzeugabsturz.', 'Mit einem Test einer Wasserstoffbombe.'], answer: 0,
       explanation: 'Die Reaktoren wurden beim Erdbeben abgeschaltet. Der Tsunami zerstörte die Notstromversorgung; ohne Kühlung kam es in den Blöcken 1 bis 3 zu Kernschmelzen.' },
+    { id: 'liquidators', group: 'history', prompt: 'Wer waren die Liquidatoren von Tschernobyl?',
+      options: ['Ingenieure, die den Reaktor absichtlich zerstörten.', 'Menschen, die nach dem Unfall Trümmer räumten, dekontaminierten und den Sarkophag bauten.', 'Ärztinnen, die nur in Kiew Patienten behandelten.'], answer: 1,
+      explanation: 'Mehrere Hunderttausend Soldaten, Reservisten, Bauarbeiter, Feuerwehrleute und Fachleute aus der ganzen Sowjetunion räumten nach 1986 auf.' },
+    { id: 'liquidator-dosimeter', group: 'history', prompt: 'Warum schützte ein Dosimeter, das nur einmal pro Woche gewechselt wurde, die Liquidatoren kaum?',
+      options: ['Weil es die Strahlung erst nachträglich anzeigte – zu spät, um während der Arbeit Abstand oder Zeit anzupassen.', 'Weil Dosimeter Strahlung abschirmen und nach einer Woche verbraucht sind.', 'Weil Strahlung nur nachts gemessen werden kann.'], answer: 0,
+      explanation: 'Ein Dosimeter misst, es schützt nicht. Wer den Wert erst nach einer Woche erfährt, kann die Aufenthaltszeit an gefährlichen Stellen nicht rechtzeitig begrenzen.' },
     { id: 'decay-heat-accident', group: 'history', prompt: 'Warum schmolzen in Fukushima Reaktorkerne, obwohl die Kettenreaktion gestoppt war?',
       options: ['Weil Uran dabei zu Blei wurde.', 'Weil Regelstäbe Wärme erzeugen.', 'Weil Spaltprodukte weiter zerfallen und Nachzerfallswärme abgeführt werden muss.'], answer: 2,
       explanation: 'Auch nach dem Abschalten zerfallen radioaktive Spaltprodukte und erzeugen Wärme. Fällt die Kühlung aus, steigt die Temperatur, bis Brennelemente schmelzen können.' }
@@ -921,7 +927,9 @@
       taskCount,
       isSolved: id => solved.has(id),
       solvedCount: () => solved.size,
-      storeKey
+      storeKey,
+      questions,
+      questionStations
     };
     function feedback(selector, message, correct) {
       const element = $(selector);
